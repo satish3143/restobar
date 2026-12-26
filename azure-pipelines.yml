@@ -1,0 +1,31 @@
+
+trigger:
+  - master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  - stage: Build
+    displayName: Build Restaurant Application
+
+    jobs:
+      - job: BuildFrontend
+        steps:
+          - checkout: self
+
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '18.x'
+
+          - script: |
+              cd frontend
+              npm install
+              CI=false npm run build
+            displayName: Build Frontend
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: 'frontend/build'
+              ArtifactName: 'restaurant-frontend'
+              publishLocation: 'Container'
